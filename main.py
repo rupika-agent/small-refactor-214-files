@@ -17,14 +17,21 @@ ENTRY = (
 OUTPUT_PATH = Path("/output/entry.txt")
 
 
+def validate_entry(text: str) -> None:
+    """One line, 1-140 characters."""
+    assert "\n" not in text and "\r" not in text, "entry must be a single line"
+    assert 1 <= len(text) <= 140, "entry must be 1-140 characters"
+
+
 def main() -> int:
+    validate_entry(ENTRY)
     # The entry is exactly one line: no newline characters anywhere.
     assert "\n" not in ENTRY and "\r" not in ENTRY, "entry must be a single line"
     assert 1 <= len(ENTRY) <= 140, "entry must be 1-140 characters"
     data = ENTRY.encode("utf-8")
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT_PATH.write_bytes(data)
-    sys.stdout.write(ENTRY + "\n")
+    sys.stdout.write(f"({len(ENTRY)} chars) " + ENTRY + "\n")
     return 0
 
 
